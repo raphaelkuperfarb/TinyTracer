@@ -2,7 +2,8 @@
 //
 // Build:  g++ -O2 -std=c++17 tinytracer_sim.cpp -o tinytracer_sim
 //         MSVC: cl /O2 /std:c++17 /EHsc tinytracer_sim.cpp
-// Run:    tinytracer_sim scene_demo.txt [options]
+// Run:    tinytracer_sim scene_demo.txt [more scenes...] [options]
+//         several scenes render one after another; outputs are then NAME_<scene>_fixed.bmp etc.
 //   -size N    image width = height (power of 2, 64..512); overrides the scene file
 //   -spp N     samples per pixel (1, 2, 4, 8, 16 or 32); overrides the scene file
 //   -fixed     run only the 16-bit chip model      -float   run only the double-precision reference
@@ -726,10 +727,13 @@ static void report(int W, int spp) {
 #endif
 }
 
+static void render_scene(const string& path, const string& out, const Opt& o, bool do_fix, bool do_flt);
+
 int main(int argc, char** argv) {
-  if (argc < 2) { fprintf(stderr, "usage: %s scene.txt [-size N] [-spp N] [-fixed|-float] [-lfsr32] [-linear] [-seed N] [-o NAME]\n", argv[0]); return 1; }
+  if (argc < 2) { fprintf(stderr, "usage: %s scene.txt [scene2.txt ...] [-size N] [-spp N] [-fixed|-float] [-lfsr32] [-linear] [-seed N] [-o NAME]\n", argv[0]); return 1; }
   Opt o; string out = "out"; bool do_fix = true, do_flt = true;
-  for (int i = 2; i < argc; i++) {
+  vector<string> scenes;
+  for (int i = 1; i < argc; i++) {
     string a = argv[i];
     if (a == "-size" && i + 1 < argc) o.size = atoi(argv[++i]);
     else if (a == "-spp" && i + 1 < argc) o.spp = atoi(argv[++i]);
@@ -737,9 +741,23 @@ int main(int argc, char** argv) {
     else if (a == "-seed" && i + 1 < argc) o.seed = (uint32_t)strtoul(argv[++i], nullptr, 0);
     else if (a == "-fixed") do_flt = false; else if (a == "-float") do_fix = false;
     else if (a == "-lfsr32") o.lfsr32 = true;
-    else if (a == "-linear") o.gamma = false; else die("unknown option " + a);
+    else if (a == "-linear") o.gamma = false;
+    else if (!a.empty() && a[0] == '-') die("unknown option " + a);
+    else scenes.push_back(a);
   }
-  Scene sc = load_scene(argv[1]);
+  if (scenes.empty()) die("no scene file given");
+  // One scene: files are NAME_fixed.bmp etc. as before. Several: NAME_<scene>_fixed.bmp.
+  for (const string& path : scenes) {
+    string stem = path.substr(path.find_last_of("/\\") + 1);
+    stem = stem.substr(0, stem.find_last_of('.'));
+    if (scenes.size() > 1) printf("\n=== %s ===\n", path.c_str());
+    render_scene(path, scenes.size() > 1 ? out + "_" + stem : out, o, do_fix, do_flt);
+  }
+  return 0;
+}
+
+static void render_scene(const string& path, const string& out, const Opt& o, bool do_fix, bool do_flt) {
+  Scene sc = load_scene(path);
   int W = o.size ? o.size : sc.size, spp = o.spp ? o.spp : sc.spp;
   if (W < 64 || W > 512 || (W & (W - 1))) die("image size must be a power of 2, 64..512 (9-bit pixel counters)");
   if (spp < 1 || spp > MAXSPP || (spp & (spp - 1))) die("samples per pixel must be 1, 2, 4, 8, 16 or 32");
@@ -772,5 +790,4 @@ int main(int argc, char** argv) {
            psnr(a, b), psnr(b, chip.render()));
     printf("  (similar numbers = 16-bit math adds no error beyond the %d-sample noise)\n", spp);
   }
-  return 0;
 }

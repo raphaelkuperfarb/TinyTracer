@@ -1,0 +1,20 @@
+# Large objects far from the camera: large ray distances and positions near the edge of
+# the POS range (+-256), long ground hits that clamp to sky. Format: see scene_demo.txt.
+
+image   512
+spp     32
+camera  0 0 20   90 -5 60
+sky     235 240 255  110 160 255
+ground  205 205 200
+checker 120 120 130
+
+# bounding volume 0
+sphere   0 150 30 30     mirror  230 230 230   0  0
+# bounding volume 1
+sphere -60 200 40 40     matte   80 160 220    0  1
+# bounding volume 2
+sphere  70 180 25 25     glass   250 250 250   0  2
+# bounding volume 3: a box in front
+box     20 100 0  40 120 20   matte  220 180 70   0  3
+# bounding volume 4: a small sphere near the camera
+sphere -20 60 6  6       matte   200 70 70     0  4

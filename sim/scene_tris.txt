@@ -1,0 +1,22 @@
+# Triangles: boxes, a pyramid, a mirror wedge and a glowing panel. Exercises the triangle
+# test (DIV for u and v) and flat normals. Format: see scene_demo.txt.
+
+image   512
+spp     32
+camera  0 0 8   90 -15 75
+sky     235 240 255  110 160 255
+ground  205 205 200
+checker 120 120 130
+
+# bounding volume 0: two boxes
+box   -10 20 0  -4 26 6     matte   70 110 230   0  0
+box     4 22 0  10 28 3     mirror  230 230 230  0  0
+# bounding volume 1: pyramid from 4 triangles
+tri -5 30 0   5 30 0   0 35 10   matte 230 200 90  0  1
+tri  5 30 0   5 40 0   0 35 10   matte 230 200 90  0  1
+tri  5 40 0  -5 40 0   0 35 10   matte 230 200 90  0  1
+tri -5 40 0  -5 30 0   0 35 10   matte 230 200 90  0  1
+# bounding volume 2: glowing panel on the left
+quad -15 40 0  -15 30 0  -15 30 8  -15 40 8   glow 255 170 80  6  2
+# bounding volume 3: tilted mirror triangle at the back
+tri -8 50 0   8 50 0   0 55 14   mirror 230 240 255  0  3
