@@ -88,21 +88,21 @@ void Vtop___024root__trace_chg_0_sub_0(Vtop___024root* vlSelf, VerilatedVcd::Buf
     bufp->chgCData(oldp+63,(vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__sh_amt),5);
     bufp->chgBit(oldp+64,(vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__sh_left));
     bufp->chgIData(oldp+65,(vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_x),21);
-    bufp->chgIData(oldp+66,(vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_39x),27);
-    bufp->chgIData(oldp+67,(vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_product),25);
-    bufp->chgSData(oldp+68,(vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_result),16);
-    bufp->chgBit(oldp+69,(vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__angle_shift));
-    bufp->chgBit(oldp+70,(vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__angle_shift_q));
-    bufp->chgCData(oldp+71,(vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__opcode),2);
-    bufp->chgBit(oldp+72,(vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__format));
-    bufp->chgBit(oldp+73,(vlSymsp->TOP__tt_um_cordic__DOT__fu.req_valid));
-    bufp->chgSData(oldp+74,(vlSymsp->TOP__tt_um_cordic__DOT__fu.req_op1),16);
-    bufp->chgSData(oldp+75,(vlSymsp->TOP__tt_um_cordic__DOT__fu.req_op2),16);
-    bufp->chgCData(oldp+76,(vlSymsp->TOP__tt_um_cordic__DOT__fu.req_opcode),3);
-    bufp->chgBit(oldp+77,(vlSymsp->TOP__tt_um_cordic__DOT__fu.req_fmt));
-    bufp->chgBit(oldp+78,(vlSymsp->TOP__tt_um_cordic__DOT__fu.req_ready));
-    bufp->chgBit(oldp+79,(vlSymsp->TOP__tt_um_cordic__DOT__fu.resp_done));
-    bufp->chgSData(oldp+80,(vlSymsp->TOP__tt_um_cordic__DOT__fu.resp_result),16);
+    bufp->chgQData(oldp+66,(vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_39x),35);
+    bufp->chgQData(oldp+68,(vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_product),35);
+    bufp->chgSData(oldp+70,(vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_result),16);
+    bufp->chgBit(oldp+71,(vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__angle_shift));
+    bufp->chgBit(oldp+72,(vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__angle_shift_q));
+    bufp->chgCData(oldp+73,(vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__opcode),2);
+    bufp->chgBit(oldp+74,(vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__format));
+    bufp->chgBit(oldp+75,(vlSymsp->TOP__tt_um_cordic__DOT__fu.req_valid));
+    bufp->chgSData(oldp+76,(vlSymsp->TOP__tt_um_cordic__DOT__fu.req_op1),16);
+    bufp->chgSData(oldp+77,(vlSymsp->TOP__tt_um_cordic__DOT__fu.req_op2),16);
+    bufp->chgCData(oldp+78,(vlSymsp->TOP__tt_um_cordic__DOT__fu.req_opcode),3);
+    bufp->chgBit(oldp+79,(vlSymsp->TOP__tt_um_cordic__DOT__fu.req_fmt));
+    bufp->chgBit(oldp+80,(vlSymsp->TOP__tt_um_cordic__DOT__fu.req_ready));
+    bufp->chgBit(oldp+81,(vlSymsp->TOP__tt_um_cordic__DOT__fu.resp_done));
+    bufp->chgSData(oldp+82,(vlSymsp->TOP__tt_um_cordic__DOT__fu.resp_result),16);
 }
 
 void Vtop___024root__trace_cleanup(void* voidSelf, VerilatedVcd* /*unused*/) {

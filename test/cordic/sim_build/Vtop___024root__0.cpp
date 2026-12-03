@@ -233,8 +233,8 @@ void Vtop___024root___ico_sequent__TOP__0(Vtop___024root* vlSelf) {
     vlSelfRef.tt_um_cordic__DOT__ena = vlSelfRef.ena;
     vlSymsp->TOP__tt_um_cordic__DOT__fu.resp_result = 0U;
     vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_x = 0U;
-    vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_39x = 0U;
-    vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_product = 0U;
+    vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_39x = 0ULL;
+    vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_product = 0ULL;
     vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_result = 0U;
     if ((0U != (IData)(vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__current_state))) {
         if ((1U != (IData)(vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__current_state))) {
@@ -252,78 +252,74 @@ void Vtop___024root___ico_sequent__TOP__0(Vtop___024root* vlSelf) {
                                         << 0x00000014U) 
                                        | vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__x);
                                 vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_39x 
-                                    = (0x07ffffffU 
-                                       & (((VL_EXTENDS_II(27,21, vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_x) 
+                                    = (0x00000007ffffffffULL 
+                                       & (((VL_EXTENDS_QI(35,21, vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_x) 
                                             << 5U) 
-                                           + (VL_EXTENDS_II(27,21, vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_x) 
+                                           + (VL_EXTENDS_QI(35,21, vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_x) 
                                               << 3U)) 
-                                          - VL_EXTENDS_II(27,21, vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_x)));
+                                          - VL_EXTENDS_QI(35,21, vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_x)));
                                 vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_product 
-                                    = (0x01ffffffU 
-                                       & (((0x07ffffffU 
-                                            & ((2U 
-                                                & (IData)(vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__opcode))
-                                                ? VL_SHIFTRS_III(27,27,32, vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_39x, 2U)
-                                                : VL_SHIFTRS_III(27,27,32, vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_39x, 1U))) 
-                                           - (0x07ffffffU 
-                                              & ((2U 
-                                                  & (IData)(vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__opcode))
-                                                  ? 
-                                                 VL_SHIFTRS_III(27,27,32, vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_39x, 0x0000000aU)
-                                                  : 
-                                                 VL_SHIFTRS_III(27,27,32, vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_39x, 7U)))) 
-                                          + (0x07ffffffU 
-                                             & ((2U 
-                                                 & (IData)(vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__opcode))
-                                                 ? 
-                                                VL_SHIFTRS_III(27,27,32, 
-                                                               (0x07ffffffU 
-                                                                & VL_EXTENDS_II(27,21, vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_x)), 8U)
-                                                 : 
-                                                VL_SHIFTRS_III(27,27,32, 
-                                                               (0x07ffffffU 
-                                                                & VL_EXTENDS_II(27,21, vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_x)), 3U)))));
+                                    = (0x00000007ffffffffULL 
+                                       & ((((2U & (IData)(vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__opcode))
+                                             ? (vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_39x 
+                                                << 8U)
+                                             : (vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_39x 
+                                                << 9U)) 
+                                           - ((2U & (IData)(vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__opcode))
+                                               ? vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_39x
+                                               : (vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_39x 
+                                                  << 3U))) 
+                                          + ((2U & (IData)(vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__opcode))
+                                              ? (VL_EXTENDS_QI(35,21, vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_x) 
+                                                 << 2U)
+                                              : (VL_EXTENDS_QI(35,21, vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_x) 
+                                                 << 7U))));
                                 vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_result 
                                     = (0x0000ffffU 
                                        & ((3U == (IData)(vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__opcode))
                                            ? ((IData)(
-                                                      ((0U 
+                                                      ((0ULL 
                                                         != 
-                                                        (0x01e00000U 
+                                                        (0x0000000780000000ULL 
                                                          & vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_product)) 
                                                        | (0x0000ffffU 
                                                           == 
                                                           (0x0000ffffU 
-                                                           & (vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_product 
-                                                              >> 5U)))))
+                                                           & (IData)(
+                                                                     (vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_product 
+                                                                      >> 0x0fU))))))
                                                ? 0x7fffU
-                                               : ((vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_product 
-                                                   >> 6U) 
+                                               : ((IData)(
+                                                          (vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_product 
+                                                           >> 0x10U)) 
                                                   + 
                                                   (1U 
-                                                   & (vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_product 
-                                                      >> 5U))))
+                                                   & (IData)(
+                                                             (vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_product 
+                                                              >> 0x0fU)))))
                                            : ((1U & 
                                                (((~ 
                                                   ((IData)(vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__opcode) 
                                                    >> 1U)) 
                                                  & (IData)(
-                                                           (0U 
+                                                           (0ULL 
                                                             != 
-                                                            (0x01800000U 
+                                                            (0x0000000600000000ULL 
                                                              & vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_product)))) 
                                                 | (IData)(
-                                                          (0x007fff80U 
+                                                          (0x00000001fffe0000ULL 
                                                            == 
-                                                           (0x00ffff80U 
+                                                           (0x00000003fffe0000ULL 
                                                             & vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_product)))))
                                                ? 0x7fffU
-                                               : ((vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_product 
-                                                   >> 8U) 
+                                               : ((IData)(
+                                                          (vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_product 
+                                                           >> 0x12U)) 
                                                   + 
                                                   (1U 
-                                                   & (vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_product 
-                                                      >> 7U))))));
+                                                   & (IData)(
+                                                             (vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_product 
+                                                              >> 0x11U)))))));
                                 if (((1U == (IData)(vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__opcode)) 
                                      & (IData)(vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__angle_shift_q))) {
                                     vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_result = 0U;
@@ -805,8 +801,8 @@ void Vtop___024root___nba_sequent__TOP__3(Vtop___024root* vlSelf) {
     vlSymsp->TOP__tt_um_cordic__DOT__fu.resp_done = 0U;
     vlSymsp->TOP__tt_um_cordic__DOT__fu.resp_result = 0U;
     vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_x = 0U;
-    vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_39x = 0U;
-    vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_product = 0U;
+    vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_39x = 0ULL;
+    vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_product = 0ULL;
     vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_result = 0U;
     if ((0U != (IData)(vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__current_state))) {
         if ((1U != (IData)(vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__current_state))) {
@@ -824,78 +820,74 @@ void Vtop___024root___nba_sequent__TOP__3(Vtop___024root* vlSelf) {
                                         << 0x00000014U) 
                                        | vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__x);
                                 vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_39x 
-                                    = (0x07ffffffU 
-                                       & (((VL_EXTENDS_II(27,21, vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_x) 
+                                    = (0x00000007ffffffffULL 
+                                       & (((VL_EXTENDS_QI(35,21, vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_x) 
                                             << 5U) 
-                                           + (VL_EXTENDS_II(27,21, vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_x) 
+                                           + (VL_EXTENDS_QI(35,21, vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_x) 
                                               << 3U)) 
-                                          - VL_EXTENDS_II(27,21, vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_x)));
+                                          - VL_EXTENDS_QI(35,21, vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_x)));
                                 vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_product 
-                                    = (0x01ffffffU 
-                                       & (((0x07ffffffU 
-                                            & ((2U 
-                                                & (IData)(vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__opcode))
-                                                ? VL_SHIFTRS_III(27,27,32, vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_39x, 2U)
-                                                : VL_SHIFTRS_III(27,27,32, vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_39x, 1U))) 
-                                           - (0x07ffffffU 
-                                              & ((2U 
-                                                  & (IData)(vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__opcode))
-                                                  ? 
-                                                 VL_SHIFTRS_III(27,27,32, vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_39x, 0x0000000aU)
-                                                  : 
-                                                 VL_SHIFTRS_III(27,27,32, vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_39x, 7U)))) 
-                                          + (0x07ffffffU 
-                                             & ((2U 
-                                                 & (IData)(vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__opcode))
-                                                 ? 
-                                                VL_SHIFTRS_III(27,27,32, 
-                                                               (0x07ffffffU 
-                                                                & VL_EXTENDS_II(27,21, vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_x)), 8U)
-                                                 : 
-                                                VL_SHIFTRS_III(27,27,32, 
-                                                               (0x07ffffffU 
-                                                                & VL_EXTENDS_II(27,21, vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_x)), 3U)))));
+                                    = (0x00000007ffffffffULL 
+                                       & ((((2U & (IData)(vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__opcode))
+                                             ? (vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_39x 
+                                                << 8U)
+                                             : (vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_39x 
+                                                << 9U)) 
+                                           - ((2U & (IData)(vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__opcode))
+                                               ? vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_39x
+                                               : (vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_39x 
+                                                  << 3U))) 
+                                          + ((2U & (IData)(vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__opcode))
+                                              ? (VL_EXTENDS_QI(35,21, vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_x) 
+                                                 << 2U)
+                                              : (VL_EXTENDS_QI(35,21, vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_x) 
+                                                 << 7U))));
                                 vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_result 
                                     = (0x0000ffffU 
                                        & ((3U == (IData)(vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__opcode))
                                            ? ((IData)(
-                                                      ((0U 
+                                                      ((0ULL 
                                                         != 
-                                                        (0x01e00000U 
+                                                        (0x0000000780000000ULL 
                                                          & vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_product)) 
                                                        | (0x0000ffffU 
                                                           == 
                                                           (0x0000ffffU 
-                                                           & (vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_product 
-                                                              >> 5U)))))
+                                                           & (IData)(
+                                                                     (vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_product 
+                                                                      >> 0x0fU))))))
                                                ? 0x7fffU
-                                               : ((vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_product 
-                                                   >> 6U) 
+                                               : ((IData)(
+                                                          (vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_product 
+                                                           >> 0x10U)) 
                                                   + 
                                                   (1U 
-                                                   & (vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_product 
-                                                      >> 5U))))
+                                                   & (IData)(
+                                                             (vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_product 
+                                                              >> 0x0fU)))))
                                            : ((1U & 
                                                (((~ 
                                                   ((IData)(vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__opcode) 
                                                    >> 1U)) 
                                                  & (IData)(
-                                                           (0U 
+                                                           (0ULL 
                                                             != 
-                                                            (0x01800000U 
+                                                            (0x0000000600000000ULL 
                                                              & vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_product)))) 
                                                 | (IData)(
-                                                          (0x007fff80U 
+                                                          (0x00000001fffe0000ULL 
                                                            == 
-                                                           (0x00ffff80U 
+                                                           (0x00000003fffe0000ULL 
                                                             & vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_product)))))
                                                ? 0x7fffU
-                                               : ((vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_product 
-                                                   >> 8U) 
+                                               : ((IData)(
+                                                          (vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_product 
+                                                           >> 0x12U)) 
                                                   + 
                                                   (1U 
-                                                   & (vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_product 
-                                                      >> 7U))))));
+                                                   & (IData)(
+                                                             (vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_product 
+                                                              >> 0x11U)))))));
                                 if (((1U == (IData)(vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__opcode)) 
                                      & (IData)(vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__angle_shift_q))) {
                                     vlSelfRef.tt_um_cordic__DOT__u_cordic__DOT__postscale_result = 0U;

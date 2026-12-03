@@ -51,8 +51,7 @@ reg [20:0] sh_r;
 reg [4:0] sh_amt;
 reg sh_left;
 reg signed [20:0] postscale_x;
-reg signed [26:0] postscale_39x;
-reg signed [24:0] postscale_product;
+reg signed [34:0] postscale_39x, postscale_product;
 reg [15:0] postscale_result;
 reg angle_shift;
 reg angle_shift_q;
@@ -307,20 +306,20 @@ always @(*) begin
             if (opcode[0] | opcode[1]) begin
                 postscale_x = {opcode[1] & x[19], x};
                 postscale_39x = (postscale_x <<< 5) + (postscale_x <<< 3) - postscale_x;
-                postscale_product = (opcode[1] ? (postscale_39x >>> 2) : (postscale_39x >>> 1))
-                                  - (opcode[1] ? (postscale_39x >>> 10) : (postscale_39x >>> 7))
-                                  + (opcode[1] ? (postscale_x >>> 8) : (postscale_x >>> 3));
+                postscale_product = (opcode[1] ? (postscale_39x <<< 8) : (postscale_39x <<< 9))
+                                  - (opcode[1] ? postscale_39x : (postscale_39x <<< 3))
+                                  + (opcode[1] ? (postscale_x <<< 2) : (postscale_x <<< 7));
                 if (opcode == 2'b11) begin
                     // mag: result x 4 (inputs were /4), never negative
-                    if ((|postscale_product[24:21]) | (&postscale_product[20:5]))
+                    if ((|postscale_product[34:31]) | (&postscale_product[30:15]))
                         postscale_result = 16'h7FFF;
                     else
-                        postscale_result = postscale_product[21:6] + postscale_product[5];
-                end else if ((~opcode[1] & (postscale_product[24] | postscale_product[23]))
-                    | (~postscale_product[23] & (&postscale_product[22:7]))) begin
+                        postscale_result = postscale_product[31:16] + postscale_product[15];
+                end else if ((~opcode[1] & (postscale_product[34] | postscale_product[33]))
+                    | (~postscale_product[33] & (&postscale_product[32:17]))) begin
                     postscale_result = 16'h7FFF;
                 end else begin
-                    postscale_result = postscale_product[23:8] + postscale_product[7];
+                    postscale_result = postscale_product[33:18] + postscale_product[17];
                 end
                 if (opcode == 2'b01 && angle_shift_q)
                     postscale_result = 16'b0;
