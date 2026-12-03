@@ -197,7 +197,7 @@ always @(*) begin
         end
     end else if (current_state == REVERT) begin
         if (opcode == 2'b00) begin
-            sh_in = {z_sum, 4'b0};
+            sh_in = {z, 4'b0};
             sh_amt = {1'b0, shift_q};
             sh_left = 1'b1;
         end else begin
@@ -215,7 +215,6 @@ always @(*) begin
     if (current_state == LOOP)
         z_subtract = (opcode == 2'b10) ? ~z[15] : y[19];
     z_sum = z + z_subtract + (((current_state == LOOP) ? (opcode[1] ? ((iteration < 5'd5) ? ATAN_LUT[{iteration[2:0], 4'b0} +: 16] : (one_shifted | {15'b0, &iteration[3:0]})) : one_shifted)
-                                                       : (current_state == REVERT) ? {16{y[19]}}
                                                        : (z[15] ? 16'hC910 : 16'h36F0)) ^ {16{z_subtract}});
 
     case(current_state)
@@ -291,8 +290,8 @@ always @(*) begin
         REVERT:
         begin
             if (opcode ==  2'b00) begin
-                if (|((z_sum ^ {16{z_sum[15]}}) & (16'hFFFF << (4'd15 - shift_q))))
-                    z_next = z_sum[15] ? 16'h8000 : 16'h7FFF;
+                if (|((z ^ {16{z[15]}}) & (16'hFFFF << (4'd15 - shift_q))))
+                    z_next = z[15] ? 16'h8000 : 16'h7FFF;
                 else
                     z_next = sh_out[19:4];
             end else if (opcode == 2'b10) begin

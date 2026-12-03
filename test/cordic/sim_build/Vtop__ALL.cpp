@@ -5,6 +5,7 @@
 #include "Vtop_fu_if__0.cpp"
 #include "Vtop__Dpi.cpp"
 #include "Vtop__Trace__0.cpp"
+#include "Vtop__ConstPool__0__Slow.cpp"
 #include "Vtop___024root__Slow.cpp"
 #include "Vtop___024root__0__Slow.cpp"
 #include "Vtop_tinytracer_pkg__Slow.cpp"
