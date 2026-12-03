@@ -33,7 +33,6 @@ VM_CLASSES_FAST += \
 
 # Generated module classes, non-fast-path, compile with low/medium optimization
 VM_CLASSES_SLOW += \
-  Vtop__ConstPool__0__Slow \
   Vtop___024root__Slow \
   Vtop___024root__0__Slow \
   Vtop_tinytracer_pkg__Slow \
