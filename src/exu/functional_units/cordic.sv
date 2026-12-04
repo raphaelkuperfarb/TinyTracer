@@ -16,8 +16,7 @@ localparam [79:0] ATAN_LUT = {
     16'h1DAC,
     16'h3244
 };
-localparam [19:0] SQRT_C_DIR = 20'h10000;
-localparam [19:0] SQRT_C_POS = 20'h00200;
+localparam [19:0] SQRT_C = 20'h10000;  // 0.25
 
 parameter   IDLE = 3'b000,
             INIT = 3'b001,
@@ -40,8 +39,9 @@ reg [15:0] one_shifted;
 reg [15:0] z_sum;
 reg repeated;
 wire start;
-reg [3:0] k, l, shift_diff, shift_next, shift_q, shift_base;
-reg div_shift, sqrt_shift;
+reg [3:0] k, l, shift_diff, shift_base;
+reg [4:0] shift_next, shift_q;
+reg div_shift;
 reg [3:0] sqrt_amt;
 reg shift_right_next, shift_right_q;
 reg tooBig;
@@ -66,7 +66,7 @@ always @(posedge clk or negedge rst_n) begin
         x <= '0;
         y <= '0;
         z <= '0;
-        shift_q <= 4'b0;
+        shift_q <= 5'b0;
         shift_right_q <= 1'b0;
         angle_shift_q <= 1'b0;
         opcode <= 2'b0;
@@ -145,7 +145,7 @@ always @(*) begin
     x_next = x;
     y_next = y;
     z_next = z;
-    // Saturating negation: -(-2.0) has no two's-complement value, so it gives the largest positive.
+    // Saturating negation
     negative_x = (x == 20'h80000) ? 20'h7FFFF : -x;
     negative_y = (y == 20'h80000) ? 20'h7FFFF : -y;
     x_subtract = 1'b0;
@@ -175,10 +175,10 @@ always @(*) begin
             l = i;
     end
     shift_diff = l - k;
-    tooBig = format ? x[18] : |x[18:12];
-    shift_base = (format ? 4'd12 : 4'd6) | k[0];
+
+    shift_base = {3'b110, format ~^ k[0]};
+    tooBig = (k > shift_base);
     div_shift = (l >= k);
-    sqrt_shift = tooBig | ~(format ? (x[16] | x[17]) : (x[10] | x[11]));
     sqrt_amt = tooBig ? k - shift_base : shift_base - k;
 
     sh_in = x;
@@ -192,16 +192,16 @@ always @(*) begin
             if (div_shift)
                 sh_amt = {1'b0, (l == 4'd14) ? shift_diff : shift_diff + 1'b1};
         end else begin
-            sh_amt = sqrt_shift ? {1'b0, sqrt_amt} : 5'd0;
+            sh_amt = {1'b0, sqrt_amt};
             sh_left = ~tooBig;
         end
     end else if (current_state == REVERT) begin
         if (opcode == 2'b00) begin
             sh_in = {z_sum, 4'b0};
-            sh_amt = {1'b0, shift_q};
+            sh_amt = {1'b0, shift_q[3:0]};
             sh_left = 1'b1;
         end else begin
-            sh_amt = {2'b0, shift_q[3:1]};
+            sh_amt = {1'b0, shift_q[4:1]};
             sh_left = shift_right_q;
         end
     end
@@ -243,7 +243,7 @@ always @(*) begin
         end
         NORMALIZE:
         begin
-            shift_next = 4'b0;
+            shift_next = 5'b0;
             shift_right_next = 1'b0;
             if (opcode == 2'b00) begin
                 x_next = sh_out;
@@ -262,20 +262,15 @@ always @(*) begin
                 if (angle_shift)
                     z_next = z_sum;
             end else if (opcode == 2'b11) begin
-                // Quarter the inputs: the CORDIC gain (1.647) would push x past 2.0
-                // for magnitudes above 1.214. POSTSCALE multiplies the result back by 4.
-                x_next = $unsigned(xp) >> 2;  // unsigned: |-2.0| reads as +2.0
+                x_next = $unsigned(xp) >> 2; 
                 y_next = $unsigned(ym) >> 2;
             end else if (opcode == 2'b01) begin
-                // sqrt of a negative or zero input returns 0 (flag reuses the cos-only angle_shift)
                 angle_shift = x[19] | ~(|x);
-                if (sqrt_shift) begin
-                    shift_next = sqrt_amt;
-                    shift_right_next = tooBig;
-                end
+                shift_next = format ? {1'b0, sqrt_amt} : (tooBig ? 5'd7 - sqrt_amt : 5'd7 + sqrt_amt);
+                shift_right_next = format & tooBig;
                 normalized = sh_out;
-                x_next = normalized + (format ? SQRT_C_DIR : SQRT_C_POS);
-                y_next = normalized - (format ? SQRT_C_DIR : SQRT_C_POS);
+                x_next = normalized + SQRT_C;
+                y_next = normalized - SQRT_C;
             end
         end
         LOOP:
@@ -291,7 +286,7 @@ always @(*) begin
         REVERT:
         begin
             if (opcode ==  2'b00) begin
-                if (|((z_sum ^ {16{z_sum[15]}}) & (16'hFFFF << (4'd15 - shift_q))))
+                if (|((z_sum ^ {16{z_sum[15]}}) & (16'hFFFF << (4'd15 - shift_q[3:0]))))
                     z_next = z_sum[15] ? 16'h8000 : 16'h7FFF;
                 else
                     z_next = sh_out[19:4];
@@ -311,10 +306,11 @@ always @(*) begin
                                   + (opcode[1] ? (postscale_x <<< 2) : (postscale_x <<< 7));
                 if (opcode == 2'b11) begin
                     // mag: result x 4 (inputs were /4), never negative
-                    if (|postscale_product[34:31])
+                    if (|postscale_product[34:31]) begin
                         postscale_result = 16'h7FFF;
-                    else
+                    end else begin
                         postscale_result = postscale_product[31:16];
+                    end
                 end else if (~opcode[1] & (postscale_product[34] | postscale_product[33])) begin
                     postscale_result = 16'h7FFF;
                 end else begin
