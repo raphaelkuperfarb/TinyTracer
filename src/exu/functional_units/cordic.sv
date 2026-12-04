@@ -124,6 +124,13 @@ always @(*) begin
                     next_state = REVERT;
                 else
                     next_state = LOOP;
+            end else if (opcode == 2'b00) begin
+                // div stops after the 2^-14 step: a 2^-15 step cannot change z, and it would
+                // move the remainder that REVERT's floor correction checks
+                if (j == ITER - 2)
+                    next_state = REVERT;
+                else
+                    next_state = LOOP;
             end else begin
                 if (j == ITER - 1)
                     next_state = REVERT;
