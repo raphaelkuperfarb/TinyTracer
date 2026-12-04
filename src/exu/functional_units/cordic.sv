@@ -303,7 +303,8 @@ always @(*) begin
                 postscale_39x = (postscale_x <<< 5) + (postscale_x <<< 3) - postscale_x;
                 postscale_product = (opcode[1] ? (postscale_39x <<< 8) : (postscale_39x <<< 9))
                                   - (opcode[1] ? postscale_39x : (postscale_39x <<< 3))
-                                  + (opcode[1] ? (postscale_x <<< 2) : (postscale_x <<< 7));
+                                  + (opcode[1] ? (postscale_x <<< 2) : (postscale_x <<< 7))
+                                  + $signed({17'b0, ~(opcode[0] & opcode[1]), 1'b0, opcode[0] & opcode[1], 15'b0}); //rounding
                 if (opcode == 2'b11) begin
                     // mag: result x 4 (inputs were /4), never negative
                     if (|postscale_product[34:31]) begin
