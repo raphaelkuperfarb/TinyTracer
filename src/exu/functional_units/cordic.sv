@@ -311,15 +311,14 @@ always @(*) begin
                                   + (opcode[1] ? (postscale_x <<< 2) : (postscale_x <<< 7));
                 if (opcode == 2'b11) begin
                     // mag: result x 4 (inputs were /4), never negative
-                    if ((|postscale_product[34:31]) | (&postscale_product[30:15]))
+                    if (|postscale_product[34:31])
                         postscale_result = 16'h7FFF;
                     else
-                        postscale_result = postscale_product[31:16] + postscale_product[15];
-                end else if ((~opcode[1] & (postscale_product[34] | postscale_product[33]))
-                    | (~postscale_product[33] & (&postscale_product[32:17]))) begin
+                        postscale_result = postscale_product[31:16];
+                end else if (~opcode[1] & (postscale_product[34] | postscale_product[33])) begin
                     postscale_result = 16'h7FFF;
                 end else begin
-                    postscale_result = postscale_product[33:18] + postscale_product[17];
+                    postscale_result = postscale_product[33:18];
                 end
                 if (opcode == 2'b01 && angle_shift_q)
                     postscale_result = 16'b0;
