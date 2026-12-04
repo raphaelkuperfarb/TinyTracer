@@ -54,11 +54,10 @@ class alignas(VL_CACHE_LINE_BYTES) Vtop___024root final {
         CData/*3:0*/ tt_um_cordic__DOT__u_cordic__DOT__k;
         CData/*3:0*/ tt_um_cordic__DOT__u_cordic__DOT__l;
         CData/*3:0*/ tt_um_cordic__DOT__u_cordic__DOT__shift_diff;
-        CData/*3:0*/ tt_um_cordic__DOT__u_cordic__DOT__shift_next;
-        CData/*3:0*/ tt_um_cordic__DOT__u_cordic__DOT__shift_q;
         CData/*3:0*/ tt_um_cordic__DOT__u_cordic__DOT__shift_base;
+        CData/*4:0*/ tt_um_cordic__DOT__u_cordic__DOT__shift_next;
+        CData/*4:0*/ tt_um_cordic__DOT__u_cordic__DOT__shift_q;
         CData/*0:0*/ tt_um_cordic__DOT__u_cordic__DOT__div_shift;
-        CData/*0:0*/ tt_um_cordic__DOT__u_cordic__DOT__sqrt_shift;
         CData/*3:0*/ tt_um_cordic__DOT__u_cordic__DOT__sqrt_amt;
         CData/*0:0*/ tt_um_cordic__DOT__u_cordic__DOT__shift_right_next;
         CData/*0:0*/ tt_um_cordic__DOT__u_cordic__DOT__shift_right_q;
@@ -85,9 +84,9 @@ class alignas(VL_CACHE_LINE_BYTES) Vtop___024root final {
         SData/*15:0*/ tt_um_cordic__DOT__u_cordic__DOT__postscale_result;
         SData/*15:0*/ __Vtrigprevexpr___TOP__tt_um_cordic__DOT__u_cordic__DOT__z_sum__0;
         SData/*15:0*/ __Vtrigprevexpr___TOP__tt_um_cordic__DOT__u_cordic__DOT__z_sum__1;
+        IData/*19:0*/ tt_um_cordic__DOT__u_cordic__DOT__x;
     };
     struct {
-        IData/*19:0*/ tt_um_cordic__DOT__u_cordic__DOT__x;
         IData/*19:0*/ tt_um_cordic__DOT__u_cordic__DOT__y;
         IData/*19:0*/ tt_um_cordic__DOT__u_cordic__DOT__x_next;
         IData/*19:0*/ tt_um_cordic__DOT__u_cordic__DOT__y_next;
@@ -127,8 +126,7 @@ class alignas(VL_CACHE_LINE_BYTES) Vtop___024root final {
     static constexpr CData/*2:0*/ tt_um_cordic__DOT__u_cordic__DOT__POSTSCALE = 4U;
     static constexpr IData/*31:0*/ tt_um_cordic__DOT__u_cordic__DOT__ITER = 0x00000010U;
     static constexpr VlWide<3>/*79:0*/ tt_um_cordic__DOT__u_cordic__DOT__ATAN_LUT = VlWide<3>{{0x1dac3244, 0x07f50fae, 0x000003ff}};
-    static constexpr IData/*19:0*/ tt_um_cordic__DOT__u_cordic__DOT__SQRT_C_DIR = 0x00010000U;
-    static constexpr IData/*19:0*/ tt_um_cordic__DOT__u_cordic__DOT__SQRT_C_POS = 0x00000200U;
+    static constexpr IData/*19:0*/ tt_um_cordic__DOT__u_cordic__DOT__SQRT_C = 0x00010000U;
 
     // CONSTRUCTORS
     Vtop___024root(Vtop__Syms* symsp, const char* namep);

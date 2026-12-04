@@ -13,8 +13,7 @@ constexpr CData/*2:0*/ Vtop___024root::tt_um_cordic__DOT__u_cordic__DOT__REVERT;
 constexpr CData/*2:0*/ Vtop___024root::tt_um_cordic__DOT__u_cordic__DOT__POSTSCALE;
 constexpr IData/*31:0*/ Vtop___024root::tt_um_cordic__DOT__u_cordic__DOT__ITER;
 constexpr VlWide<3>/*79:0*/ Vtop___024root::tt_um_cordic__DOT__u_cordic__DOT__ATAN_LUT;
-constexpr IData/*19:0*/ Vtop___024root::tt_um_cordic__DOT__u_cordic__DOT__SQRT_C_DIR;
-constexpr IData/*19:0*/ Vtop___024root::tt_um_cordic__DOT__u_cordic__DOT__SQRT_C_POS;
+constexpr IData/*19:0*/ Vtop___024root::tt_um_cordic__DOT__u_cordic__DOT__SQRT_C;
 
 
 void Vtop___024root___ctor_var_reset(Vtop___024root* vlSelf);
